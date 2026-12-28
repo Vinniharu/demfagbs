@@ -5,7 +5,6 @@ import ApplyBand from '@/components/ApplyBand';
 import BusinessJsonLd from '@/components/BusinessJsonLd';
 import Button from '@/components/Button';
 import Faq from '@/components/Faq';
-import RisingLine from '@/components/RisingLine';
 import { businesses, contact, credentials, faqs, loanFacts, loans, steps } from '@/lib/site';
 
 const textLink = 'inline-flex min-h-11 items-center gap-2 font-display font-medium text-leaf underline-offset-4 hover:underline';
@@ -58,7 +57,6 @@ export default function Home() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover object-[50%_42%]"
               />
-              <RisingLine className="draw-line absolute bottom-6 left-5 w-52 text-gold md:left-6 lg:-left-10 lg:bottom-8 lg:w-80" />
             </div>
           </div>
         </div>

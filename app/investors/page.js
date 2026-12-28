@@ -1,7 +1,6 @@
 import { Mail, Phone } from 'lucide-react';
 import Button from '@/components/Button';
 import PageHeader from '@/components/PageHeader';
-import RisingLine from '@/components/RisingLine';
 import { contact, projections, roadmap } from '@/lib/site';
 
 export const metadata = {
@@ -65,10 +64,7 @@ export default function Investors() {
 
       <section className="py-16 md:py-24">
         <div className="wrap">
-          <div className="flex items-end justify-between gap-8">
-            <h2 className="title-lg text-forest">Our roadmap</h2>
-            <RisingLine className="w-28 text-gold md:w-44" />
-          </div>
+          <h2 className="title-lg text-forest">Our roadmap</h2>
           <ol className="reveal mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
             {roadmap.map((stage) => (
               <li key={stage.year} className="border-t-2 border-forest pt-5">
