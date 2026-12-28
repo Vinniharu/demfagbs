@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Phone } from 'lucide-react';
 import ApplyBand from '@/components/ApplyBand';
+import BusinessJsonLd from '@/components/BusinessJsonLd';
 import Button from '@/components/Button';
 import Faq from '@/components/Faq';
 import RisingLine from '@/components/RisingLine';
@@ -18,6 +19,7 @@ const reasons = [
 export default function Home() {
   return (
     <>
+      <BusinessJsonLd />
       <section className="relative overflow-hidden bg-paper">
         <div className="wrap grid lg:min-h-[620px] lg:grid-cols-[1.15fr_1fr]">
           <div className="flex flex-col justify-center py-12 md:py-16 lg:py-20 lg:pr-14">
@@ -88,6 +90,7 @@ export default function Home() {
                       alt={item.alt}
                       fill
                       sizes="(min-width: 768px) 50vw, 88px"
+                      style={{ objectPosition: item.position }}
                       className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                     />
                   </span>

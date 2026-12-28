@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Demfagbs Global Finance website
 
-## Getting Started
+Marketing site for Demfagbs Global Finance & Co. Ltd, built with Next.js (App Router) and Tailwind CSS. There is no database or backend.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to change things
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| To change | Edit |
+|---|---|
+| Phone numbers, email, address, hours, social links | `lib/site.js` |
+| Loans, documents, FAQs, roadmap, projections | `lib/site.js` |
+| Site address used in search and share links | `site.url` in `lib/site.js` |
+| Team members and biographies | `lib/team.js` |
+| Colors, fonts and animations | `app/globals.css` |
+| Photos | `public/images/` (record sources in `CREDITS.md`) |
+| Image shown when a link is shared | `app/opengraph-image.jpg` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Loan enquiries
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The form at `/apply` writes a message and opens WhatsApp with it. The visitor presses send. The site stores nothing.
