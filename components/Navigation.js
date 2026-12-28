@@ -2,153 +2,116 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, Phone, X } from 'lucide-react';
+import Button from '@/components/Button';
+import Logo from '@/components/Logo';
+import { contact, nav } from '@/lib/site';
 
 export default function Navigation() {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
+  const headerRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (!open) return;
 
-  const navItems = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About Us' },
-    { href: '/services', label: 'Our Services' },
-    { href: '/business-model', label: 'Business Model' },
-    { href: '/impact', label: 'Impact & Roadmap' },
-    { href: '/team', label: 'Management Team' },
-    { href: '/contact', label: 'Contact' },
-  ];
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const close = () => setOpen(false);
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        close();
+        toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      // Keep focus inside the header while the menu covers the page.
+      const items = [...headerRef.current.querySelectorAll('a, button')].filter((el) => el.offsetParent !== null);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', close);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', close);
+    };
+  }, [open]);
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      scrolled
-        ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm py-2'
-        : 'bg-white/80 backdrop-blur-sm border-b border-slate-100/60 py-3'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center space-x-3 group shrink-0">
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-600/20 group-hover:shadow-emerald-600/30 transition-all duration-300">
-              <span className="text-white font-extrabold text-lg tracking-tighter">D</span>
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-extrabold text-slate-900 text-base tracking-tight group-hover:text-emerald-700 transition-colors">
-                DEMFAGBS
-              </span>
-              <span className="text-[9px] font-bold tracking-widest text-emerald-600 uppercase mt-0.5">
-                Global Finance
-              </span>
-            </div>
-          </Link>
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-white">
+      <div className="wrap flex h-18 items-center justify-between gap-6">
+        <Link href="/" onClick={() => setOpen(false)} aria-label="Demfagbs Global Finance, home">
+          <Logo />
+        </Link>
 
-          {/* Desktop Navigation — scrollable pill container */}
-          <div className="hidden lg:flex items-center space-x-0.5 bg-slate-100/80 px-1.5 py-1.5 rounded-full border border-slate-200/60 mx-4">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
-                    isActive
-                      ? 'text-white bg-emerald-600 shadow-sm shadow-emerald-600/30'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center space-x-3 shrink-0">
-            <a
-              href="tel:08023157017"
-              className="text-[11px] font-semibold text-slate-500 hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
-            >
-              <svg className="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              0802 315 7017
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-700 shadow-md shadow-emerald-600/20 hover:shadow-lg hover:shadow-emerald-600/30 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden group relative"
-            >
-              <span className="absolute inset-0 w-full h-full bg-white/10 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
-              <span className="relative">Apply for a Loan</span>
-            </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            className="lg:hidden p-2.5 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors border border-slate-200/60"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 pt-4 pb-5 border-t border-slate-200/80">
-            <div className="grid grid-cols-2 gap-1.5 mb-4">
-              {navItems.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-semibold text-center transition-all ${
-                      isActive
-                        ? 'text-white bg-emerald-600 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                    }`}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
-            <div className="flex flex-col gap-2 pt-3 border-t border-slate-200/60">
-              <a
-                href="tel:08023157017"
-                className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
-              >
-                <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                Call: 0802 315 7017
-              </a>
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {nav.map((item) => {
+            const active = pathname === item.href;
+            return (
               <Link
-                href="/contact"
-                className="w-full bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-6 py-3 rounded-xl font-bold text-sm text-center shadow-md shadow-emerald-600/20"
-                onClick={() => setMobileMenuOpen(false)}
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`relative flex min-h-11 items-center px-4 font-medium transition-colors duration-200 after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:transition-colors after:duration-200 ${
+                  active ? 'text-forest after:bg-gold' : 'text-ink-soft after:bg-transparent hover:text-forest'
+                }`}
               >
-                Apply for a Loan
+                {item.label}
               </Link>
-            </div>
-          </div>
-        )}
+            );
+          })}
+          <Button href="/apply" className="ml-4 min-h-11 py-2">Apply for a loan</Button>
+        </nav>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="-mr-2 flex size-12 items-center justify-center rounded-md text-forest lg:hidden"
+        >
+          {open ? <X aria-hidden className="size-6" /> : <Menu aria-hidden className="size-6" />}
+        </button>
       </div>
-    </nav>
+
+      {open && (
+        <div id="mobile-menu" className="menu-in absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white lg:hidden">
+          <nav aria-label="Main" className="wrap flex min-h-full flex-col pt-4 pb-8">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className="flex min-h-16 items-center border-b border-line font-display text-2xl font-medium text-forest aria-[current=page]:text-leaf"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-auto flex flex-col gap-3 pt-8">
+              <Button href="/apply" onClick={() => setOpen(false)}>Apply for a loan</Button>
+              <Button href={contact.phones[0].href} variant="outline">
+                <Phone aria-hidden className="size-4" />
+                {contact.phones[0].label}
+              </Button>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 }

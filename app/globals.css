@@ -1,119 +1,157 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+@theme {
+  --color-forest: #083619;
+  --color-forest-deep: #05260f;
+  --color-leaf: #1b7a3d;
+  --color-gold: #e9c86a;
+  --color-gold-soft: #f3dc97;
+  --color-bronze: #7a5c12;
+  --color-paper: #f8faf5;
+  --color-ink: #14231a;
+  --color-ink-soft: #4a5a50;
+  --color-line: #d8dfd3;
+  --color-alert: #a8261c;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--font-source), system-ui, sans-serif;
+  --font-display: var(--font-lexend), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #090d16;
-    --foreground: #f1f5f9;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-forest);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  selection-background-color: #10b981;
-  selection-color: #ffffff;
+@utility wrap {
+  width: 100%;
+  max-width: 1248px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
 }
 
-/* Custom Corporate Background Patterns */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+@utility title-xl {
+  font-family: var(--font-lexend), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.875rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
-.bg-grid-white {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+/* Sized so each sentence of the headline holds a single line at every width. */
+@utility title-hero {
+  font-family: var(--font-lexend), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: min(calc((100vw - 2.5rem) / 12.7), 3rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+
+  @media (width >= 64rem) {
+    font-size: clamp(2.2rem, 3.45vw, 2.95rem);
+  }
 }
 
-.bg-radial-emerald {
-  background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.15), rgba(4, 120, 87, 0.05) 50%, transparent 80%);
+@utility title-lg {
+  font-family: var(--font-lexend), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
 }
 
-.bg-radial-dark {
-  background: radial-gradient(circle at 50% 0%, rgba(6, 78, 59, 0.4) 0%, rgba(9, 13, 22, 0.95) 70%);
+@utility title-md {
+  font-family: var(--font-lexend), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-/* Premium Corporate Glassmorphism */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+/* Motion. Everything is visible by default; these only run where supported
+   and only for people who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .draw-line {
+    animation: draw-line 900ms var(--ease-out-soft) 250ms both;
+  }
+
+  .menu-in {
+    animation: menu-in 200ms var(--ease-out-soft) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
-.dark .glass-panel {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(51, 65, 85, 0.6);
+@keyframes draw-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
-.glass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.12), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
-  border-color: rgba(16, 185, 129, 0.3);
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
-
-.dark .glass-card {
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(30, 41, 59, 0.8);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
-}
-
-.dark .glass-card:hover {
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.15), 0 10px 15px -5px rgba(0, 0, 0, 0.4);
-}
-
-/* Gradient Text Utilities */
-.text-gradient-emerald {
-  background: linear-gradient(135deg, #047857 0%, #10b981 50%, #059669 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-light {
-  background: linear-gradient(135deg, #ffffff 0%, #a7f3d0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
-}
-
