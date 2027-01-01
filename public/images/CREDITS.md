@@ -1,6 +1,6 @@
 # Image credits
 
-`office-magboro.jpg` and `ademola-fagbelu.jpg` are the company's own photos, cropped.
+`office-magboro.jpg`, `ademola-fagbelu.jpg` and `mike-osatuyi.jpg` are the company's own photos, cropped.
 
 The rest are stock photos from Pexels, free to use. The people in them are not clients of the company, so never caption them as clients.
 

@@ -32,7 +32,8 @@ function Profile({ member }) {
 }
 
 export default function Team() {
-  const [lead, ...others] = team;
+  const leaders = team.filter((member) => member.photo);
+  const others = team.filter((member) => !member.photo);
 
   return (
     <>
@@ -42,17 +43,21 @@ export default function Team() {
       />
 
       <section className="bg-white py-16 md:py-24">
-        <div className="wrap grid items-start gap-8 md:grid-cols-[18rem_1fr] md:gap-12 lg:grid-cols-[24rem_1fr] lg:gap-16">
-          <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-lg">
-            <Image src={lead.photo} alt={lead.name} fill preload sizes="(min-width: 1024px) 24rem, (min-width: 768px) 18rem, 100vw" className="object-cover" />
-          </div>
-          <div>
-            <h2 className="title-lg text-forest">{lead.name}</h2>
-            <p className="mt-2 text-lg font-semibold">{lead.role}</p>
-            <p className="mt-1 mb-6 text-ink-soft">{lead.credentials}</p>
-            <Highlights items={lead.highlights} />
-            <Profile member={lead} />
-          </div>
+        <div className="wrap space-y-16 md:space-y-24">
+          {leaders.map((lead, index) => (
+            <article key={lead.name} className="grid items-start gap-8 md:grid-cols-[18rem_1fr] md:gap-12 lg:grid-cols-[24rem_1fr] lg:gap-16">
+              <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-lg">
+                <Image src={lead.photo} alt={lead.name} fill preload={index === 0} sizes="(min-width: 1024px) 24rem, (min-width: 768px) 18rem, 100vw" className="object-cover" />
+              </div>
+              <div>
+                <h2 className="title-lg text-forest">{lead.name}</h2>
+                <p className="mt-2 text-lg font-semibold">{lead.role}</p>
+                <p className="mt-1 mb-6 text-ink-soft">{lead.credentials}</p>
+                <Highlights items={lead.highlights} />
+                <Profile member={lead} />
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
