@@ -5,7 +5,7 @@ import PageHeader from '@/components/PageHeader';
 import { team } from '@/lib/team';
 
 export const metadata = {
-  title: 'Management team',
+  title: 'Board and management team',
   description: 'Meet the people who run Demfagbs Global Finance, with experience from First Bank, Zenith Bank, Ecobank, UBA and Polaris Bank.',
 };
 
@@ -38,7 +38,7 @@ export default function Team() {
   return (
     <>
       <PageHeader
-        title="The people you will deal with"
+        title="Board and management team"
         lead="Our team has worked at First Bank, Zenith Bank, Ecobank, UBA and Polaris Bank, and now puts that experience to work for small businesses."
       />
 
@@ -63,12 +63,11 @@ export default function Team() {
 
       <section className="py-16 md:py-24">
         <div className="wrap">
-          <h2 className="title-lg text-forest">Management team</h2>
-          <ul className="mt-8 border-t border-line">
+          <ul className="border-t border-line">
             {others.map((member) => (
               <li key={member.name} className="grid gap-x-12 gap-y-4 border-b border-line py-8 lg:grid-cols-[24rem_1fr]">
                 <div>
-                  <h3 className="title-md text-forest">{member.name}</h3>
+                  <h2 className="title-md text-forest">{member.name}</h2>
                   <p className="mt-1 font-semibold">{member.role}</p>
                   <p className="text-ink-soft">{member.credentials}</p>
                 </div>
